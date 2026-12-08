@@ -27,8 +27,9 @@ ENTRY = (
 
 def main() -> None:
     # Self-check gate (entry.txt must be UTF-8, 1-600 chars, not blank).
+    # Report the actual length on failure so an over-long edit is easy to trim.
     assert ENTRY and ENTRY.strip(), "entry must not be blank"
-    assert 1 <= len(ENTRY) <= 600, "entry must be 1-600 characters"
+    assert 1 <= len(ENTRY) <= 600, f"entry must be 1-600 characters (got {len(ENTRY)})"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     output_path = os.path.join(output_dir, "entry.txt")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
